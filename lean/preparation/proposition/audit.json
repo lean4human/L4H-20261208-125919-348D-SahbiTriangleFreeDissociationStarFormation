@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes the empty graph, graphs of order one or two, and disconnected graphs.",
+      "clause": "finite-triangle-free-graphs",
+      "conclusion": "A labeling by Fin n transports adjacency and all vertex subsets, so the quantifier covers every finite simple graph.",
+      "definitions": "SimpleGraph has symmetric irreflexive adjacency. Fin n represents a finite vertex set.",
+      "dependencies": "Sahbi v2 §1 sets the graph convention and §7 supplies triangle-freeness. Mathlib supplies the graph notions.",
+      "hypotheses": "CliqueFree 3 excludes exactly triangles. Classical decidability supplies the adjacency instance for any graph.",
+      "nonvacuity": "The empty graph qualifies, as does the two-colourable ten-vertex certificate.",
+      "quantifiers": "All n in ℕ and all simple graphs on Fin n.",
+      "scope_and_credit": "Conjecture 7.2 quantifies over triangle-free graphs. Conjecture 4.2 restricts to bipartite graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set satisfies the degree condition and gives value zero at n = 0.",
+      "clause": "dissociation-number",
+      "conclusion": "The cardinality supremum of the filtered powerset is the largest dissociation-set size.",
+      "definitions": "The filter counts the neighbours in I, giving the degree in the graph induced on I.",
+      "dependencies": "Sahbi v2 §1 defines k-independence and §2 identifies β₂ with dissociation.",
+      "hypotheses": "The degree must be strictly below two.",
+      "nonvacuity": "Both endpoints of an isolated edge can be selected. A vertex with two selected neighbours violates the bound.",
+      "quantifiers": "Every vertex belonging to each subset I is tested.",
+      "scope_and_credit": "This is the β₂ of Sahbi's conjecture. His introduction credits Fink and Jacobson for k-independence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full set is forming. On a graph without a two-leaf star it is the sole forming set.",
+      "clause": "two-star-formation",
+      "conclusion": "Membership v ∈ insert c L enforces v's presence as centre or leaf.",
+      "definitions": "The centre c is distinct from the two distinct leaves in L, and c is adjacent to each leaf.",
+      "dependencies": "Sahbi v2 Definition 2.1 and Lemma 2.2 specify the star and its two witness cases.",
+      "hypotheses": "The vertices lie in S ∪ {v}. The ordinary subgraph condition permits additional ambient leaf edges.",
+      "nonvacuity": "For a three-vertex path, taking both endpoints gives the outside vertex as centre. Taking its centre and one endpoint gives the outside vertex as leaf.",
+      "quantifiers": "Every vertex outside S has a star witness that can depend on that vertex.",
+      "scope_and_credit": "Sahbi credits Chellali and Favaron with introducing k-star-forming sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set is forming, so the finite family has an inclusion-minimal member. At n = 0 that set is empty and SF₂ is zero.",
+      "clause": "upper-star-formation-number",
+      "conclusion": "SF₂ is the maximum cardinality of an inclusion-minimal forming set.",
+      "definitions": "Finset strict subset represents proper inclusion. The filtered powerset and cardinality supremum give the upper parameter.",
+      "dependencies": "Sahbi v2 Definition 2.1 specifies minimality and the upper maximum.",
+      "hypotheses": "S must itself be forming, and any forming proper subset of S disqualifies S from the maximum.",
+      "nonvacuity": "The pinned certificate supplies an inclusion-minimal forming set of size six.",
+      "quantifiers": "For each forming S, every proper subset T is tested. The maximum ranges over all such minimal S.",
+      "scope_and_credit": "The conjecture concerns the upper 2-star-forming number. Upper domination Γ uses k=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If maximum degree is at most one, the whole vertex set attains both maxima.",
+      "clause": "conjectured-equality-at-two",
+      "conclusion": "The target has the equality and direction of the conjecture.",
+      "definitions": "Both sides evaluate cardinality maxima at k=2 on the same G.",
+      "dependencies": "Sahbi v2 §7 Conjecture 7.2 supplies the statement. The pinned TrureTuring result gives its negation.",
+      "hypotheses": "Triangle-freeness is the sole additional graph condition.",
+      "nonvacuity": "The ten-vertex witness is triangle-free and gives β₂ ≤ 5 < 6 ≤ SF₂.",
+      "quantifiers": "The equality applies to each finite simple triangle-free G.",
+      "scope_and_credit": "Sahbi posed 7.2 and gave a separate k=4 counterexample in Proposition 7.1. TrureTuring supplies the k=2 refutation. Problem 7.3 addresses k=3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ee585873b67d051b0f8dbb80f88f27d1a4e4bd637d847c473600c3f56682cf6",
+  "repository": "lean4human/L4H-20261208-125919-348D-SahbiTriangleFreeDissociationStarFormation",
+  "reviewer_operation": "site-review-6v6hi2weD4Kd2bx1k7h46zrShfaA-NUjH7TenQa6QBo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target preserve the full v2 Conjecture 7.2. The finite simple graph convention comes from §1. CliqueFree 3 is equivalent to triangle-freeness. The filtered powersets realize the two finite maxima using induced degrees below two and inclusion-minimal formation of an ordinary two-leaf star through each outside vertex. The equality uses the same graph and k=2 on both sides. The independent Lean compile checks the two-way equivalence with the precisely pinned upstream claim and verifies the supplied disproof.",
+  "source_digest": "efcef1addbe82ce6d1a26632579ad166f5e79ac2fc6bd2fb0be9d80713ac54c3",
+  "target_id": "proposition"
+}

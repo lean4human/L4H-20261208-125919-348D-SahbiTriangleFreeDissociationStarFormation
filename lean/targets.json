@@ -24,6 +24,30 @@
           "value": "该等式检验排除三角形能否迫使上 $2$-星形成数等于离解数。两数间的严格差距表明 $k=1$ 时的参数比较在这里无法推广为等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph gives zero for both parameters. If maximum degree is at most one, the whole vertex set attains both.",
+        "correspondence": {
+          "conclusion": "Sahbi72.betaTwo G = Sahbi72.sfTwo G, with k fixed at two.",
+          "correspondence": "A vertex bijection onto Fin n transports adjacency, induced degrees, ordinary star witnesses, proper inclusion and cardinalities. It preserves both maxima and triangle-freeness.",
+          "definitions": "Section 1 defines finite simple graphs and k-independence by induced degree. Definition 2.1 specifies the ordinary star through each outside vertex, inclusion-minimality and the upper maximum. Lemma 2.2 gives the centre and leaf cases.",
+          "hypotheses": "G is simple on Fin n and G.CliqueFree 3 gives the triangle-free hypothesis. DecidableRel G.Adj supplies decisions for finite filters.",
+          "reviewer": "site-review-6v6hi2weD4Kd2bx1k7h46zrShfaA-NUjH7TenQa6QBo",
+          "scope": "Conjecture 7.2 extends the graph domain of Conjecture 4.2 at k=2. Problem 7.3 concerns k=3 and Proposition 7.1 gives the k=4 example.",
+          "source_statement": "Rafik Sahbi, Upper k-Star-Forming Sets, k-Independence, and Upper Domination, arXiv:2610.03785v2, §7 Conjecture 7.2, printed and PDF p. 9. Every triangle-free G satisfies β₂(G) = SF₂(G) according to the conjecture."
+        },
+        "dependencies": "The frozen target uses Mathlib simple graphs and finsets. The separate disproof invokes the fixed TrureTuring triangle-free result and its bipartite certificate.",
+        "domains": "All finite simple graphs up to vertex relabeling, with k fixed at two and all finite vertex subsets considered.",
+        "evidence": {
+          "audit_sha256": "13b17f582ae229055225a82f7bf903e76eb1b6b253b812d7fa1e39326f4d94df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ee585873b67d051b0f8dbb80f88f27d1a4e4bd637d847c473600c3f56682cf6"
+        },
+        "nonvacuity": "The empty set is dissociated. The whole vertex set is forming, so an inclusion-minimal forming set exists. The ten-vertex witness has a proper two-colouring and a strict gap.",
+        "preparer": "site-publication-4f89432abfaadc28645ba7949fceb0f7819c694e",
+        "reviewer": "site-review-6v6hi2weD4Kd2bx1k7h46zrShfaA-NUjH7TenQa6QBo",
+        "source_sha256": "efcef1addbe82ce6d1a26632579ad166f5e79ac2fc6bd2fb0be9d80713ac54c3",
+        "target_digest": "795b492c70e132fec22486e8192270df649f17f3427345fc2fb03cf5d2659b07"
+      },
       "source": {
         "authors": [
           "Rafik Sahbi"
@@ -34,7 +58,7 @@
         "revision": "4f89432abfaadc28645ba7949fceb0f7819c694e",
         "sha256": "efcef1addbe82ce6d1a26632579ad166f5e79ac2fc6bd2fb0be9d80713ac54c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "795b492c70e132fec22486e8192270df649f17f3427345fc2fb03cf5d2659b07"
     }
   }
