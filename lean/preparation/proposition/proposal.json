@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite triangle-free simple graph",
+      "id": "finite-triangle-free-graphs",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.CliqueFree 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dissociation number $\\beta_2(G)$ is the largest $|I|$ over vertex sets $I\\subseteq V(G)$ for which every vertex of the induced subgraph $G[I]$ has degree less than $2$.",
+      "id": "dissociation-number",
+      "lean_fragment": "def Sahbi72.IsTwoIndependent {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (I : Finset (Fin n)) : Prop :=\n  ∀ v ∈ I, (I.filter (G.Adj v)).card < 2\n\n/-- The dissociation number of a finite simple graph. -/\nnoncomputable def Sahbi72.betaTwo {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (Sahbi72.IsTwoIndependent G)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $S$ is $2$-star-forming if for every $v\\in V(G)\\setminus S$ the induced subgraph $G[S\\cup\\{v\\}]$ contains a copy of $K_{1,2}$ that contains $v$ as its center or a leaf. The copy is taken as an ordinary subgraph.",
+      "id": "two-star-formation",
+      "lean_fragment": "def Sahbi72.IsTwoStarForming {n : ℕ} (G : SimpleGraph (Fin n))\n    (S : Finset (Fin n)) : Prop :=\n  ∀ v, v ∉ S → ∃ (c : Fin n) (L : Finset (Fin n)), L.card = 2 ∧ c ∉ L ∧\n    insert c L ⊆ insert v S ∧ (∀ ℓ ∈ L, G.Adj c ℓ) ∧ v ∈ insert c L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter $SF_2(G)$ is the largest $|S|$ over $2$-star-forming sets $S$ that have no proper $2$-star-forming subset.",
+      "id": "upper-star-formation-number",
+      "lean_fragment": "def Sahbi72.IsMinimalTwoStarForming {n : ℕ} (G : SimpleGraph (Fin n))\n    (S : Finset (Fin n)) : Prop :=\n  Sahbi72.IsTwoStarForming G S ∧\n    ∀ T : Finset (Fin n), T ⊂ S → ¬ Sahbi72.IsTwoStarForming G T\n\n/-- The maximum size of an inclusion-minimal two-star-forming set. -/\nnoncomputable def Sahbi72.sfTwo {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (Sahbi72.IsMinimalTwoStarForming G)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\beta_2(G)=SF_2(G)$.",
+      "id": "conjectured-equality-at-two",
+      "lean_fragment": "    G.CliqueFree 3 → Sahbi72.betaTwo G = Sahbi72.sfTwo G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f89432abfaadc28645ba7949fceb0f7819c694e",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes equality of the dissociation and upper 2-star-forming numbers for all finite simple triangle-free graphs.",
+      "credit": "Rafik Sahbi, arXiv:2610.03785v2, 6 October 2026, §7, Conjecture 7.2, p. 9. The arXiv history marks versions 3 through 5 as withdrawn. The fixed TrureTuring declaration supplies the separate k=2 refutation.",
+      "motivation": "The known inequality β₂(G) ≤ SF₂(G) motivates the equality question. Section 7 considers small values of k after giving a triangle-free counterexample at k=4.",
+      "statement": "For every finite triangle-free simple graph $G$, $\\beta_2(G)=SF_2(G)$.",
+      "title": "Sahbi’s Conjecture 7.2 on Dissociation and Upper Star Formation in Triangle-Free Graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化猜想 7.2，断言每个有限无三角简单图的离解数等于按包含关系极小的 2-星形成集的最大基数。",
+      "credit": "Rafik Sahbi 在 2026 年 10 月 6 日的 arXiv:2610.03785v2 第 7 节第 9 页提出猜想 7.2。arXiv 将第 3 至 5 版标为撤回。固定的 TrureTuring 声明给出 k=2 的否证。",
+      "motivation": "已知 β₂(G) ≤ SF₂(G)。Sahbi 在第 7 节给出 k=4 的无三角反例后，提出参数取较小值时的等式问题。",
+      "statement": "对每个有限无三角简单图 $G$，均有 $\\beta_2(G)=SF_2(G)$。",
+      "title": "Sahbi 猜想 7.2：无三角图的离解数与上 2-星形成数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-125919-348D-SahbiTriangleFreeDissociationStarFormation",
+  "review_scope": {
+    "boundary_cases": "The empty graph gives zero for both parameters. If maximum degree is at most one, the whole vertex set attains both.",
+    "correspondence": {
+      "conclusion": "Sahbi72.betaTwo G = Sahbi72.sfTwo G, with k fixed at two.",
+      "correspondence": "A vertex bijection onto Fin n transports adjacency, induced degrees, ordinary star witnesses, proper inclusion and cardinalities. It preserves both maxima and triangle-freeness.",
+      "definitions": "Section 1 defines finite simple graphs and k-independence by induced degree. Definition 2.1 specifies the ordinary star through each outside vertex, inclusion-minimality and the upper maximum. Lemma 2.2 gives the centre and leaf cases.",
+      "hypotheses": "G is simple on Fin n and G.CliqueFree 3 gives the triangle-free hypothesis. DecidableRel G.Adj supplies decisions for finite filters.",
+      "reviewer": "site-review-6v6hi2weD4Kd2bx1k7h46zrShfaA-NUjH7TenQa6QBo",
+      "scope": "Conjecture 7.2 extends the graph domain of Conjecture 4.2 at k=2. Problem 7.3 concerns k=3 and Proposition 7.1 gives the k=4 example.",
+      "source_statement": "Rafik Sahbi, Upper k-Star-Forming Sets, k-Independence, and Upper Domination, arXiv:2610.03785v2, §7 Conjecture 7.2, printed and PDF p. 9. Every triangle-free G satisfies β₂(G) = SF₂(G) according to the conjecture."
+    },
+    "dependencies": "The frozen target uses Mathlib simple graphs and finsets. The separate disproof invokes the fixed TrureTuring triangle-free result and its bipartite certificate.",
+    "domains": "All finite simple graphs up to vertex relabeling, with k fixed at two and all finite vertex subsets considered.",
+    "nonvacuity": "The empty set is dissociated. The whole vertex set is forming, so an inclusion-minimal forming set exists. The ten-vertex witness has a proper two-colouring and a strict gap.",
+    "preparer": "site-publication-4f89432abfaadc28645ba7949fceb0f7819c694e",
+    "reviewer": "site-review-6v6hi2weD4Kd2bx1k7h46zrShfaA-NUjH7TenQa6QBo",
+    "source_sha256": "efcef1addbe82ce6d1a26632579ad166f5e79ac2fc6bd2fb0be9d80713ac54c3",
+    "target_digest": "795b492c70e132fec22486e8192270df649f17f3427345fc2fb03cf5d2659b07"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafik Sahbi"
+    ],
+    "locator": "§7, Conjecture 7.2 (Triangle-free case for k = 2), printed and PDF page 9.",
+    "path": "README.md",
+    "prior_credit": "Rafik Sahbi posed the k = 2 equality in v2 and supplied the separate k = 4 counterexample in Proposition 7.1. The fixed TrureTuring certificate supplies the k = 2 refutation by a ten-vertex bipartite graph. Rafik Sahbi 在 v2 提出 k = 2 的等式，并在命题 7.1 给出 k = 4 的反例。TrureTuring 的固定证书用十顶点二部图否证 k = 2 的等式。",
+    "revision": "4f89432abfaadc28645ba7949fceb0f7819c694e",
+    "sha256": "efcef1addbe82ce6d1a26632579ad166f5e79ac2fc6bd2fb0be9d80713ac54c3"
+  },
+  "source_digest": "efcef1addbe82ce6d1a26632579ad166f5e79ac2fc6bd2fb0be9d80713ac54c3",
+  "sources": {
+    "README.md": {
+      "sha256": "efcef1addbe82ce6d1a26632579ad166f5e79ac2fc6bd2fb0be9d80713ac54c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Finset.Max\n\n/-- Every vertex of the induced subgraph on `I` has degree less than two. -/\ndef Sahbi72.IsTwoIndependent {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (I : Finset (Fin n)) : Prop :=\n  ∀ v ∈ I, (I.filter (G.Adj v)).card < 2\n\n/-- The dissociation number of a finite simple graph. -/\nnoncomputable def Sahbi72.betaTwo {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (Sahbi72.IsTwoIndependent G)).sup Finset.card\n\n/-- Each outside vertex belongs to a two-leaf star in its extension of `S`.\nThe star can have additional edges between its leaves in the ambient graph. -/\ndef Sahbi72.IsTwoStarForming {n : ℕ} (G : SimpleGraph (Fin n))\n    (S : Finset (Fin n)) : Prop :=\n  ∀ v, v ∉ S → ∃ (c : Fin n) (L : Finset (Fin n)), L.card = 2 ∧ c ∉ L ∧\n    insert c L ⊆ insert v S ∧ (∀ ℓ ∈ L, G.Adj c ℓ) ∧ v ∈ insert c L\n\n/-- A two-star-forming set with no proper two-star-forming subset. -/\ndef Sahbi72.IsMinimalTwoStarForming {n : ℕ} (G : SimpleGraph (Fin n))\n    (S : Finset (Fin n)) : Prop :=\n  Sahbi72.IsTwoStarForming G S ∧\n    ∀ T : Finset (Fin n), T ⊂ S → ¬ Sahbi72.IsTwoStarForming G T\n\n/-- The maximum size of an inclusion-minimal two-star-forming set. -/\nnoncomputable def Sahbi72.sfTwo {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (Sahbi72.IsMinimalTwoStarForming G)).sup Finset.card\n\n/-- Sahbi's Conjecture 7.2, arXiv:2610.03785v2, p. 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.CliqueFree 3 → Sahbi72.betaTwo G = Sahbi72.sfTwo G\n",
+    "state": "preparing",
+    "target_digest": "795b492c70e132fec22486e8192270df649f17f3427345fc2fb03cf5d2659b07"
+  },
+  "target_id": "proposition"
+}
